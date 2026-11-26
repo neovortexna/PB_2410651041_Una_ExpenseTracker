@@ -167,11 +167,10 @@ flutter test
 
 ### Kendala dan Solusi
 
-| Kendala | Solusi |
-|---|---|
-| [mis. data API gagal dimuat saat internet tidak stabil] | Timeout 10 detik, error state dengan tombol Coba Lagi, dan alternatif Local JSON |
-| [mis. asset JSON tidak terbaca] | Memeriksa indentasi flutter: / assets: di pubspec.yaml lalu flutter pub get |
-| [mis. nama model bentrok dengan ExpenseItem] | Memakai nama ReminderItem untuk model hasil parsing JSON |
+
+data API gagal dimuat saat internet tidak stabil solusinya Timeout 10 detik, error state dengan tombol Coba Lagi, dan alternatif Local JSON 
+ asset JSON tidak terbaca solusinya Memeriksa indentasi flutter: / assets: di pubspec.yaml lalu flutter pub get 
+
 
 ### Rencana Menuju BAB 9 (Security/Login Module v1.2)
 Mengganti login simulasi dengan validasi login yang lebih ketat, tidak menyimpan password/credential di source code, menjaga privasi data pengguna pada log, dan membatasi akses fitur setelah login.
