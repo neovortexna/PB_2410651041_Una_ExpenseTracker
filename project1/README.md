@@ -166,7 +166,7 @@ Uji otomatis (parsing dan service, tanpa internet):
 flutter test
 
 ### Kendala dan Solusi
-[ISI SENDIRI sesuai pengalaman nyata. Contoh bentuk pencatatan:]
+
 | Kendala | Solusi |
 |---|---|
 | [mis. data API gagal dimuat saat internet tidak stabil] | Timeout 10 detik, error state dengan tombol Coba Lagi, dan alternatif Local JSON |
@@ -186,8 +186,6 @@ Visualisasi data pengeluaran dan anggaran dengan komponen UI kustom (grafik dihi
 flutter pub get
 flutter run -d chrome
 
-## Bukti Running
-Tambahkan screenshot atau link video singkat aplikasi berjalan (Home, Semua Pengeluaran, form tambah/ubah, dialog hapus, empty state, Budget, Analytics).
 
 ## Catatan Penggunaan AI
 Lihat AI_USAGE.md.
