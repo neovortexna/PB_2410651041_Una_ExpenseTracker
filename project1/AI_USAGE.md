@@ -34,3 +34,22 @@ Bagian yang Saya Pahami: [ISI SENDIRI - misalnya alur tambah/ubah/hapus data di 
 Status Akhir: [selesai / belum selesai / perlu revisi]
 
 Catatan keamanan: tidak ada data pribadi, API key, token, atau credential yang dimasukkan ke AI maupun repository. Seluruh data adalah mock data.
+
+
+## CATATAN PENGGUNAAN AI - BAB 8 (API/Data Extension v1.1)
+
+Tool AI yang Digunakan: Claude (Anthropic) melalui claude.ai.
+Tanggal Penggunaan: 2026-11-26.
+Peran AI: L2 Scaffolder dan L3 Reviewer.
+Tujuan Penggunaan: Menyesuaikan project Expense Tracker dengan modul BAB 8: menentukan sumber data, menyusun struktur awal model ReminderItem, service REST API dan local JSON, screen dengan loading/error/empty state, unit test parsing dan service, serta draf README, CHANGELOG, dan isian online text.
+Bagian yang Dibantu: lib/models/reminder_item.dart, lib/services/, lib/screens/reminder_page.dart, assets/data/reminders.json, penambahan akses di home_page.dart dan settings_page.dart, pubspec.yaml, izin INTERNET Android, test/reminder_*.dart, README.md, CHANGELOG.md, docs/BAB8_LMS_Submission.md.
+Prompt atau Instruksi Utama: Menyesuaikan project Expense Tracker dengan modul BAB 8 dan instruksi pengerjaan, serta menjawab format online text.
+Ringkasan Jawaban AI: Menambahkan fitur Pengingat Keuangan sebagai screen baru pada aplikasi yang sama (tanpa mengubah CRUD v0.3); sumber data REST API JSONPlaceholder /todos dengan cadangan local JSON; model dibuat fleksibel membaca field description dan completed; service memakai timeout 10 detik dan ApiException berpesan aman.
+Verifikasi oleh AI: Kode ditinjau secara manual terhadap modul. AI TIDAK menjalankan Flutter/Chrome maupun flutter test, sehingga seluruh tampilan, request API, dan unit test wajib dijalankan sendiri oleh mahasiswa.
+
+Modifikasi atau Verifikasi Mahasiswa: [ISI SENDIRI - apa yang diubah, dijalankan, dan diuji di Chrome, misalnya skenario 14-20 pada README]
+Bagian yang Saya Pahami: [ISI SENDIRI - misalnya alur request-response, jsonDecode dan fromJson, FutureBuilder, penanganan error, perbedaan model ReminderItem dan ExpenseItem]
+Bagian yang Masih Perlu Saya Pelajari: [ISI SENDIRI]
+Status Akhir: [selesai / belum selesai / perlu revisi]
+
+Catatan keamanan: tidak ada data pribadi, API key, token, credential, atau endpoint privat yang dimasukkan ke AI maupun repository. Endpoint adalah API publik tanpa autentikasi dan seluruh data adalah data contoh.

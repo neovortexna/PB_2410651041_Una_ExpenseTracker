@@ -6,6 +6,7 @@ import '../widgets/app_bottom_nav.dart';
 import '../widgets/screen_header.dart';
 import 'budget_page.dart';
 import 'login_page.dart';
+import 'reminder_page.dart';
 
 /// Screen 6: Settings & Akun - akun aktif, menu, identitas pengembang, logout.
 class SettingsPage extends StatelessWidget {
@@ -13,6 +14,7 @@ class SettingsPage extends StatelessWidget {
 
   static const List<String> _menus = [
     'Categories',
+    'Pengingat Keuangan',
     'Export Data',
     'Notifications',
     'Help & Support',
@@ -24,6 +26,14 @@ class SettingsPage extends StatelessWidget {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => const BudgetPage()),
+      );
+      return;
+    }
+    if (menu == 'Pengingat Keuangan') {
+      // v1.1: data dari REST API / local JSON.
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const ReminderPage()),
       );
       return;
     }
@@ -118,7 +128,7 @@ class SettingsPage extends StatelessWidget {
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                         SizedBox(height: 8),
-                        Text('Expense Tracker v0.3 - Data Module'),
+                        Text('Expense Tracker v1.1 - API/Data Extension'),
                         Text('Nama: Hotijatul Munauwaroh'),
                         Text('NIM: 2410651041'),
                         Text('Target Pengguna: Mahasiswa'),

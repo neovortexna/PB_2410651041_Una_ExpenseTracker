@@ -9,7 +9,6 @@ import '../widgets/empty_state.dart';
 import '../widgets/screen_header.dart';
 
 /// Screen 5: Analytics - Weekly Spending dan Expense Categories.
-///
 /// Grafik dihitung dari data di [ExpenseStore] (7 hari terakhir dan total per
 /// kategori), bukan lagi angka statis.
 class AnalyticsPage extends StatelessWidget {

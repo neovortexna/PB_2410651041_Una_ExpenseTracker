@@ -10,6 +10,7 @@ import '../widgets/empty_state.dart';
 import '../widgets/expense_tile.dart';
 import 'expense_form_page.dart';
 import 'expense_list_page.dart';
+import 'reminder_page.dart';
 
 /// Screen 3: Home Dashboard - ringkasan Total Spent dan Recent Expenses.
 ///
@@ -122,6 +123,26 @@ class HomePage extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: ExpenseTile(item: item),
                     ),
+                const SizedBox(height: 16),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(
+                      Icons.cloud_download_outlined,
+                      color: AppColors.teal,
+                    ),
+                    title: const Text('Pengingat Keuangan'),
+                    subtitle: const Text('Data dari REST API / Local JSON'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ReminderPage(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
               ],
             );
           },

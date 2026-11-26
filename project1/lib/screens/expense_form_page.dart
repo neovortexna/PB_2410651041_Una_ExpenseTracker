@@ -7,12 +7,10 @@ import '../utils/validators.dart';
 import '../widgets/labeled_text_form_field.dart';
 
 /// Screen "Tambah / Ubah Pengeluaran".
-///
 /// - Form & Validation v0.2 (BAB 6): Form, GlobalKey<FormState>,
 ///   TextFormField + validator, pesan error, SnackBar, setState.
 /// - Data Module v0.3 (BAB 7): input yang VALID kini disimpan ke
 ///   [ExpenseStore] (Create) atau memperbarui data lama (Update).
-///
 /// Mode ditentukan oleh [expense]:
 ///  - null     -> Create (tombol (+) di bottom nav / tombol tambah di daftar)
 ///  - ada isi  -> Update (tombol ubah pada daftar pengeluaran)

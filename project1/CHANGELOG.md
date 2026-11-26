@@ -1,5 +1,27 @@
 CHANGELOG
 
+v1.1 - API/Data Extension
+(2026-11-26)
+## Perubahan:
+
+Menambahkan sumber data REST API publik (JSONPlaceholder /todos, method GET) dan local JSON (assets/data/reminders.json) sebagai cadangan jika internet terbatas.
+Menambahkan dependency http: ^1.2.0 pada pubspec.yaml, mendaftarkan asset local JSON, dan menaikkan versi menjadi 1.1.0+2.
+Membuat model data ReminderItem (lib/models/reminder_item.dart) dengan fromJson yang dapat membaca dua bentuk JSON (field description dan field completed).
+Membuat service ReminderApiService (REST API, timeout 10 detik) dan ReminderLocalService (membaca asset) serta ApiException berpesan aman di lib/services/.
+Membuat screen ReminderPage (lib/screens/reminder_page.dart) dengan pilihan sumber data REST API / Local JSON memakai FutureBuilder.
+Menambahkan loading state, error state (tombol Coba Lagi dan Pakai Data Lokal), empty state (tombol Muat Ulang), dan data state.
+Menambahkan akses ke screen baru dari Home (kartu Pengingat Keuangan) dan Settings (menu Pengingat Keuangan).
+Menambahkan izin INTERNET pada android/app/src/main/AndroidManifest.xml agar request HTTP berjalan pada build release Android.
+Menambahkan unit test parsing dan service (test/reminder_item_test.dart, test/reminder_service_test.dart).
+Memastikan fitur lama (navigasi, form tervalidasi, CRUD pengeluaran dan budget) tidak diubah dan tetap berjalan.
+Memperbarui README.md, AI_USAGE.md, dan menambahkan docs/BAB8_LMS_Submission.md.
+
+## Bukti:
+Screenshot data tampil (REST API dan Local JSON): [ISI link].
+Screenshot loading/error/empty state: [ISI link].
+Commit Git / tag v1.1: [ISI link].
+Catatan kendala dan solusi tersedia di README.md.
+
 v0.3 - Data Module
 (2026-11-04)
 ## Perubahan:

@@ -10,7 +10,6 @@ import '../widgets/expense_tile.dart';
 import 'expense_form_page.dart';
 
 /// Screen "See All": daftar seluruh pengeluaran (Data Module v0.3 / BAB 7).
-///
 /// - READ   : daftar dari ExpenseStore ditampilkan dengan ListView.builder.
 /// - CREATE : tombol (+) membuka ExpenseFormPage.
 /// - UPDATE : tombol pensil membuka ExpenseFormPage berisi data lama.

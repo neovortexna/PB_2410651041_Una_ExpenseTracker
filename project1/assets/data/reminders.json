@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Bayar kos bulanan",
+    "description": "Jatuh tempo tanggal 5, siapkan Rp 700.000",
+    "completed": false
+  },
+  {
+    "id": 2,
+    "title": "Top up e-wallet",
+    "description": "Isi saldo untuk kebutuhan makan dan transport minggu ini",
+    "completed": true
+  },
+  {
+    "id": 3,
+    "title": "Beli kuota internet",
+    "description": "Paket data bulanan untuk kuliah daring",
+    "completed": false
+  },
+  {
+    "id": 4,
+    "title": "Catat pengeluaran harian",
+    "description": "Input semua pengeluaran sebelum tidur",
+    "completed": true
+  }
+]

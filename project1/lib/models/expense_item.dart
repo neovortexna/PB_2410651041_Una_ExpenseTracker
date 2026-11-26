@@ -1,14 +1,9 @@
-/// Model data pengeluaran (Data Module v0.3 / BAB 7).
-///
 /// Field:
 ///  - [id]       : penanda unik (auto-increment sederhana dari ExpenseStore)
 ///  - [title]    : nama pengeluaran, mis. "Makan siang"
 ///  - [amount]   : nominal dalam Rupiah (bilangan bulat)
 ///  - [category] : nama kategori, mis. "Food & Dining"
 ///  - [date]     : tanggal pengeluaran dicatat
-///
-/// Model sengaja dibuat pure Dart (tanpa import Flutter) supaya mudah diuji.
-/// Ikon dan warna kategori ada di utils/category_style.dart.
 class ExpenseItem {
   const ExpenseItem({
     required this.id,
