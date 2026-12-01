@@ -7,6 +7,8 @@ import '../widgets/app_bottom_nav.dart';
 import '../widgets/charts.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/screen_header.dart';
+import '../utils/session.dart';
+import '../widgets/auth_guard.dart';
 
 /// Screen 5: Analytics - Weekly Spending dan Expense Categories.
 /// Grafik dihitung dari data di [ExpenseStore] (7 hari terakhir dan total per
@@ -27,6 +29,7 @@ class AnalyticsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!UserSession.isLoggedIn) return const LoginRedirect();
     final store = ExpenseStore.instance;
 
     return Scaffold(

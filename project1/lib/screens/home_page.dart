@@ -11,6 +11,7 @@ import '../widgets/expense_tile.dart';
 import 'expense_form_page.dart';
 import 'expense_list_page.dart';
 import 'reminder_page.dart';
+import '../widgets/auth_guard.dart';
 
 /// Screen 3: Home Dashboard - ringkasan Total Spent dan Recent Expenses.
 ///
@@ -21,6 +22,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!UserSession.isLoggedIn) return const LoginRedirect();
     final store = ExpenseStore.instance;
 
     return Scaffold(

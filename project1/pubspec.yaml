@@ -1,7 +1,7 @@
 name: project1
 description: "Expense Tracker - aplikasi pencatat pengeluaran untuk mahasiswa (Pemrograman Bergerak MJU.TIK.025)."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.13.4

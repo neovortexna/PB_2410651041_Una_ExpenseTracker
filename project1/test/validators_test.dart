@@ -73,4 +73,24 @@ void main() {
       expect(Validators.category('Rent'), isNull);
     });
   });
+
+  group('Validators login (BAB 9)', () {
+    test('password kosong dan terlalu pendek ditolak', () {
+      expect(Validators.password(''), 'Password tidak boleh kosong');
+      expect(Validators.password('12345'), 'Password minimal 6 karakter');
+      expect(Validators.password('123456'), isNull);
+    });
+    test('email tanpa domain ditolak', () {
+      expect(Validators.email('user@'), 'Format email belum sesuai');
+      expect(Validators.email('user@example'), 'Format email belum sesuai');
+      expect(Validators.email('user@example.com'), isNull);
+    });
+    test('konfirmasi password harus sama', () {
+      expect(
+        Validators.confirmPassword('abc', 'abcdef'),
+        'Konfirmasi password tidak sama',
+      );
+      expect(Validators.confirmPassword('abcdef', 'abcdef'), isNull);
+    });
+  });
 }

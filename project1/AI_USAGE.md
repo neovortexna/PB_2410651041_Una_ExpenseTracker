@@ -53,3 +53,22 @@ Bagian yang Masih Perlu Saya Pelajari: [ISI SENDIRI]
 Status Akhir: [selesai / belum selesai / perlu revisi]
 
 Catatan keamanan: tidak ada data pribadi, API key, token, credential, atau endpoint privat yang dimasukkan ke AI maupun repository. Endpoint adalah API publik tanpa autentikasi dan seluruh data adalah data contoh.
+
+
+## CATATAN PENGGUNAAN AI - BAB 9 (Security/Login Module v1.2)
+
+Tool AI yang Digunakan: Claude (Anthropic) melalui claude.ai.
+Tanggal Penggunaan: 2026-12-01.
+Peran AI: L2 Scaffolder dan L3 Reviewer (review risiko keamanan dasar).
+Tujuan Penggunaan: Memeriksa kesesuaian project v1.1 dengan modul BAB 9, lalu menyusun login simulasi (AuthService), loading dan feedback login, status sesi, proteksi akses sederhana, logout yang menghapus sesi, catatan privasi, security checklist, unit test, serta draf README, CHANGELOG, dan format LMS.
+Bagian yang Dibantu: lib/services/auth_service.dart, lib/utils/session.dart, lib/widgets/auth_guard.dart, login_page.dart, register_page.dart, settings_page.dart, penambahan pemeriksaan sesi di screen berisi data, test/auth_service_test.dart, test/validators_test.dart, pubspec.yaml, README.md, CHANGELOG.md, docs/SECURITY_CHECKLIST.md, docs/PRIVACY_NOTE.md, docs/BAB9_LMS_Submission.md.
+Prompt atau Instruksi Utama: Memeriksa apakah project sudah sesuai modul BAB 9; jika belum, menyesuaikan dan mengimplementasikannya pada project Expense Tracker.
+Ringkasan Jawaban AI: Temuan awal: login lama menerima email/password apa pun yang formatnya benar (tidak ada pemeriksaan kredensial, tidak ada feedback login gagal, tidak ada loading), logout tidak menghapus sesi, pesan status menampilkan email di layar, serta belum ada catatan privasi, security checklist, dan dokumentasi v1.2. Perbaikan: AuthService simulasi, loading dan feedback, UserSession tanpa email/password, LoginRedirect, logout menghapus sesi, dan dokumentasi.
+Verifikasi oleh AI: Logika AuthService, UserSession, dan Validators dijalankan dengan Dart SDK (22 pemeriksaan lulus) dan sintaks seluruh file Dart diperiksa. AI TIDAK menjalankan Flutter/Chrome maupun flutter test, sehingga tampilan UI, navigasi, dan flutter test wajib dijalankan sendiri oleh mahasiswa.
+
+Modifikasi atau Verifikasi Mahasiswa: [ISI SENDIRI - apa yang diubah, dijalankan, dan diuji di Chrome, misalnya skenario 21-32 pada README]
+Bagian yang Saya Pahami: [ISI SENDIRI - misalnya perbedaan login simulasi dan produksi, alur AuthService.login, validasi, mengapa pesan gagal tidak membedakan email/password, risiko hardcoded credential, fungsi mounted, pushReplacement vs pushAndRemoveUntil, catatan privasi]
+Bagian yang Masih Perlu Saya Pelajari: [ISI SENDIRI]
+Status Akhir: [selesai / belum selesai / perlu revisi]
+
+Catatan keamanan: tidak ada password pribadi, data pengguna nyata, API key, token, credential, atau endpoint privat yang dimasukkan ke AI maupun repository. Akun uji user@example.com / password123 adalah data dummy untuk pembelajaran.

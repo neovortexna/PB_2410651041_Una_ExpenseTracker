@@ -7,6 +7,7 @@ import '../widgets/screen_header.dart';
 import 'budget_page.dart';
 import 'login_page.dart';
 import 'reminder_page.dart';
+import '../widgets/auth_guard.dart';
 
 /// Screen 6: Settings & Akun - akun aktif, menu, identitas pengembang, logout.
 class SettingsPage extends StatelessWidget {
@@ -15,6 +16,7 @@ class SettingsPage extends StatelessWidget {
   static const List<String> _menus = [
     'Categories',
     'Pengingat Keuangan',
+    'Privasi & Keamanan',
     'Export Data',
     'Notifications',
     'Help & Support',
@@ -37,7 +39,64 @@ class SettingsPage extends StatelessWidget {
       );
       return;
     }
+    if (menu == 'Privasi & Keamanan') {
+      // v1.2: catatan privasi dasar (BAB 9).
+      _showPrivacyNote(context);
+      return;
+    }
     _showComingSoon(context, menu);
+  }
+
+  void _showPrivacyNote(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Privasi & Keamanan'),
+          content: const SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Data yang digunakan',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  'Email/username simulatif dan password dummy untuk '
+                  'latihan login.',
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Data yang tidak dikumpulkan',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  'Data pribadi nyata, password asli, token, atau API key. '
+                  'Email dan password tidak disimpan di sesi dan tidak '
+                  'dicetak ke log.',
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Catatan',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  'Login ini simulasi untuk pembelajaran, bukan autentikasi '
+                  'produksi. Jangan gunakan password pribadi.',
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Tutup'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   void _showComingSoon(BuildContext context, String menu) {
@@ -48,6 +107,9 @@ class SettingsPage extends StatelessWidget {
 
   void _logout(BuildContext context) {
     final messenger = ScaffoldMessenger.of(context);
+    // Hapus sesi dulu, lalu bersihkan seluruh stack navigasi agar tombol back
+    // tidak dapat membuka halaman yang sudah login.
+    UserSession.signOut();
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (context) => const LoginPage()),
@@ -58,6 +120,7 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!UserSession.isLoggedIn) return const LoginRedirect();
     return Scaffold(
       body: Column(
         children: [
@@ -128,7 +191,7 @@ class SettingsPage extends StatelessWidget {
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                         SizedBox(height: 8),
-                        Text('Expense Tracker v1.1 - API/Data Extension'),
+                        Text('Expense Tracker v1.2 - Security/Login Module'),
                         Text('Nama: Hotijatul Munauwaroh'),
                         Text('NIM: 2410651041'),
                         Text('Target Pengguna: Mahasiswa'),

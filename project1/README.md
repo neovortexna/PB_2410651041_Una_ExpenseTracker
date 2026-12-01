@@ -7,20 +7,20 @@ NIM: 2410651041
 Target Pengguna: Mahasiswa, pekerja muda, dan masyarakat umum.
 
 ## Milestone Saat Ini
-API/Data Extension v1.1 (BAB 8)
+Security/Login Module v1.2 (BAB 9)
 
 ## Versi
-v1.1 - API/Data Extension (lanjutan dari Data Module v0.3; aplikasi yang sama, bukan project baru)
+v1.2 - Security/Login Module (lanjutan dari API/Data Extension v1.1; aplikasi yang sama, bukan project baru)
 
 ## Daftar Screen
-- Welcome (Sign In): lib/screens/login_page.dart (form login tervalidasi)
-- Create Account: lib/screens/register_page.dart (form registrasi tervalidasi)
+- Welcome (Sign In): lib/screens/login_page.dart (login simulasi via AuthService, validasi, loading, feedback berhasil/gagal)
+- Create Account: lib/screens/register_page.dart (registrasi simulasi via AuthService, validasi, loading)
 - Home Dashboard: lib/screens/home_page.dart (Total Spent, grafik tren, Recent Expenses, empty state)
 - Semua Pengeluaran (See All): lib/screens/expense_list_page.dart (READ, UPDATE, DELETE pengeluaran + tombol tambah)
 - Tambah / Ubah Pengeluaran: lib/screens/expense_form_page.dart (CREATE dan UPDATE lewat form tervalidasi)
 - Create Budget: lib/screens/budget_page.dart (CRUD kategori budget + progres budget)
 - Analytics: lib/screens/analytics_page.dart (Weekly Spending dan Expense Categories dari data)
-- Settings: lib/screens/settings_page.dart (Linked Account, menu, identitas, Logout)
+- Settings: lib/screens/settings_page.dart (Linked Account, menu, Privasi & Keamanan, identitas, Logout yang menghapus sesi)
 - Pengingat Keuangan (v1.1): lib/screens/reminder_page.dart (data dari REST API / Local JSON dengan loading, error, empty state)
 
 ## Model Data
@@ -62,28 +62,28 @@ Aturan tambahan:
 - Nominal / batas anggaran: wajib diisi, angka bulat, lebih dari 0.
 - Kategori pengeluaran: wajib dipilih.
 - Nama kategori budget: wajib diisi, minimal 3 karakter, tidak boleh sama dengan kategori lain.
-- Email: wajib diisi dan berformat email dasar. Password: wajib diisi, minimal 6 karakter. Konfirmasi password harus sama.
+- Email: wajib diisi dan berformat email dasar (ada "@" dan domain). Password: wajib diisi, minimal 6 karakter. Konfirmasi password harus sama. Username: wajib diisi, minimal 3 karakter.
 
 ## Struktur Folder
 lib/main.dart
 lib/theme/app_theme.dart
 lib/models/ (expense_item.dart, budget_category.dart, reminder_item.dart)
 lib/data/expense_store.dart
-lib/services/ (api_exception.dart, reminder_api_service.dart, reminder_local_service.dart)
+lib/services/ (api_exception.dart, reminder_api_service.dart, reminder_local_service.dart, auth_service.dart)
 lib/utils/ (validators.dart, format.dart, session.dart, category_style.dart)
-lib/widgets/
+lib/widgets/ (termasuk auth_guard.dart)
 lib/screens/
-test/ (validators_test.dart, expense_store_test.dart, reminder_item_test.dart, reminder_service_test.dart)
+test/ (validators_test.dart, expense_store_test.dart, reminder_item_test.dart, reminder_service_test.dart, auth_service_test.dart)
 assets/data/reminders.json
-docs/
+docs/ (SECURITY_CHECKLIST.md, PRIVACY_NOTE.md, BAB9_LMS_Submission.md, ...)
 
 ## Alur Navigasi
 Welcome (Sign In) dan Create Account saling terhubung dengan push/pop.
-Login atau Registrasi mengarah ke Home Dashboard.
+Login atau Registrasi yang berhasil mengarah ke Home Dashboard (Login dipanggil lewat pushReplacement, Registrasi lewat pushAndRemoveUntil).
 Home Dashboard terhubung ke See All (Semua Pengeluaran) dan Tambah Pengeluaran.
 Semua Pengeluaran terhubung ke form Tambah/Ubah Pengeluaran.
 Bottom Navigation Bar menyediakan akses ke Home, Analytics, Tambah Pengeluaran (+), Budget, dan Settings.
-Settings > Categories membuka screen Budget. Logout mengembalikan pengguna ke halaman Sign In.
+Settings > Categories membuka screen Budget. Logout menghapus sesi lalu mengembalikan pengguna ke halaman Sign In dan membersihkan seluruh stack navigasi (tombol back tidak dapat membuka halaman yang sudah login).
 
 ## Skenario Uji
 | No | Skenario | Aksi | Hasil yang diharapkan |
@@ -102,8 +102,7 @@ Settings > Categories membuka screen Budget. Logout mengembalikan pengguna ke ha
 | 12 | Navigasi tetap berjalan | Pindah antar tab, buka See All lalu Kembali | Tidak ada error |
 | 13 | Form BAB 6 tetap berjalan | Uji Sign In / Create Account dengan input kosong dan valid | Validasi dan feedback tetap berfungsi |
 
-Uji otomatis (logika CRUD dan validator):
-flutter test
+
 
 ## API/Data Extension v1.1 (BAB 8)
 
@@ -167,13 +166,99 @@ flutter test
 
 ### Kendala dan Solusi
 
+| Kendala | Solusi |
+|---|---|
+| [ data API gagal dimuat saat internet tidak stabil] | Timeout 10 detik, error state dengan tombol Coba Lagi, dan alternatif Local JSON |
+| [ asset JSON tidak terbaca] | Memeriksa indentasi flutter: / assets: di pubspec.yaml lalu flutter pub get |
+| [ nama model bentrok dengan ExpenseItem] | Memakai nama ReminderItem untuk model hasil parsing JSON |
 
-data API gagal dimuat saat internet tidak stabil solusinya Timeout 10 detik, error state dengan tombol Coba Lagi, dan alternatif Local JSON 
- asset JSON tidak terbaca solusinya Memeriksa indentasi flutter: / assets: di pubspec.yaml lalu flutter pub get 
+
+## Security/Login Module v1.2 (BAB 9)
+
+Aplikasi yang sama dari v1.1 diperluas dengan login simulasi, validasi input, proteksi akses sederhana, catatan privasi, dan security checklist. CRUD, form, dan fitur Pengingat Keuangan tidak diubah.
+
+### Jenis Login
+**Simulasi login** (bukan autentikasi produksi). Pemeriksaan dilakukan oleh `AuthService` (lib/services/auth_service.dart) tanpa backend. Perbedaan dengan autentikasi produksi: pada produksi password di-hash dan diverifikasi di server, sesi/token dikelola dengan aman, dan percobaan login dibatasi. Pada simulasi ini semuanya hanya di memori aplikasi.
+
+### Akun Uji (HANYA untuk pembelajaran)
+| Email | Password |
+|---|---|
+| user@example.com | password123 |
+
+Akun di atas adalah **akun dummy untuk uji pembelajaran, bukan akun nyata**. Jangan memakai password pribadi. Nilai dapat diganti tanpa mengubah kode:
+flutter run -d chrome --dart-define=DEMO_EMAIL=email@contoh.com --dart-define=DEMO_PASSWORD=sandi-uji-lain
 
 
-### Rencana Menuju BAB 9 (Security/Login Module v1.2)
-Mengganti login simulasi dengan validasi login yang lebih ketat, tidak menyimpan password/credential di source code, menjaga privasi data pengguna pada log, dan membatasi akses fitur setelah login.
+### Alur Login
+Sign In -> validasi form -> AuthService.login (jeda 1 detik, tombol menampilkan loading dan dinonaktifkan) -> berhasil: UserSession.signIn, SnackBar "Login berhasil", Home (pushReplacement) | gagal: SnackBar "Email atau password salah" dan pesan di layar | error tak terduga: "Login gagal. Silakan coba lagi."
+Pesan gagal sengaja sama untuk email salah maupun password salah agar tidak membocorkan informasi akun.
+
+### Validasi Input dan Feedback
+| Input | Aturan | Pesan |
+|---|---|---|
+| Email | Wajib diisi, ada "@" dan domain | "Email tidak boleh kosong" / "Format email belum sesuai" |
+| Password | Wajib diisi, minimal 6 karakter | "Password tidak boleh kosong" / "Password minimal 6 karakter" |
+| Konfirmasi password (Create Account) | Wajib dan sama dengan password | "Konfirmasi password tidak sama" |
+| Email sudah dipakai (Create Account) | - | SnackBar "Email sudah terdaftar" |
+
+Validasi email di sini masih dasar (untuk pembelajaran). Pada aplikasi nyata validasi harus lebih kuat dan diulang di sisi server.
+
+### Password Field, Sesi, dan Logout
+- Password memakai obscureText dengan tombol tampilkan/sembunyikan.
+- UserSession hanya menyimpan nama tampilan dan status login. Email dan password tidak disimpan di sesi.
+- Logout (Settings): UserSession.signOut() lalu pushAndRemoveUntil ke Login, sehingga tombol back tidak dapat kembali ke halaman yang sudah login.
+- Proteksi akses simulatif: semua screen berisi data (Home, Semua Pengeluaran, Form, Budget, Analytics, Settings, Pengingat Keuangan/API) memeriksa UserSession.isLoggedIn dan mengalihkan ke Login bila belum login (LoginRedirect di lib/widgets/auth_guard.dart). Ini belum proteksi route produksi.
+
+### Catatan Privasi Dasar
+Ringkasan ada di menu Settings > Privasi & Keamanan dan versi lengkap di docs/PRIVACY_NOTE.md.
+| Aspek | Isi |
+|---|---|
+| Data yang digunakan | Email/username simulatif dan password dummy untuk latihan login. Data pengeluaran adalah data contoh. |
+| Tujuan penggunaan | Melatih alur login, validasi input, dan navigasi setelah login. |
+| Data yang tidak dikumpulkan | Data pribadi nyata, password asli, token, atau API key. |
+| Risiko | Credential asli di kode/repository publik dapat disalahgunakan; password tercetak di log dapat bocor. |
+| Langkah pencegahan | Data dummy, obscureText, tidak mencetak password ke console, sesi tanpa email/password, tidak memasukkan data sensitif ke AI tools. |
+
+### Security Checklist (ringkasan)
+Lengkap beserta catatan di docs/SECURITY_CHECKLIST.md.
+| No | Aspek | Status |
+|---|---|---|
+| 1 | Validasi input | Ya |
+| 2 | Feedback pengguna | Ya |
+| 3 | Password field | Ya |
+| 4 | Credential di kode | Ya (hanya akun dummy yang diberi label jelas; dapat diganti lewat --dart-define) |
+| 5 | Log/debug | Ya (tidak ada print/debugPrint) |
+| 6 | Repository | Ya (periksa ulang sebelum push) |
+| 7 | AI usage | Ya (tanpa data sensitif; verifikasi sendiri) |
+| 8 | Privasi | Ya |
+
+Risiko yang diketahui dan diterima karena konteks pembelajaran: akun uji dummy tertulis di kode dan README; password akun hasil Create Account disimpan apa adanya di memori (tidak di-hash, hilang saat dimuat ulang); belum ada pembatasan percobaan login; validasi email masih dasar.
+
+### Skenario Uji v1.2 (Chrome)
+| No | Skenario | Aksi | Hasil yang diharapkan |
+|---|---|---|---|
+| 21 | Input kosong | Sign In tanpa isi apa pun | Pesan error di bawah kedua field, SnackBar "Input belum valid" |
+| 22 | Email tidak valid | Isi "abc" atau "user@" | "Format email belum sesuai" |
+| 23 | Password terlalu pendek | Isi "123" | "Password minimal 6 karakter" |
+| 24 | Login gagal | user@example.com + password salah | Loading sesaat, SnackBar "Email atau password salah", tetap di halaman login |
+| 25 | Login berhasil | user@example.com / password123 | Loading, SnackBar "Login berhasil", Home "Welcome, User" |
+| 26 | Password disembunyikan | Ketik password lalu ketuk ikon mata | Teks tersembunyi / tampil bergantian |
+| 27 | Create Account | Isi data valid dengan email baru | Masuk ke Home; setelah Logout, email baru dapat dipakai login |
+| 28 | Email kembar | Create Account dengan user@example.com | SnackBar "Email sudah terdaftar" |
+| 29 | Konfirmasi password beda | Isi konfirmasi berbeda | "Konfirmasi password tidak sama" |
+| 30 | Logout | Settings -> Logout | Kembali ke Sign In; tombol back tidak membuka Home |
+| 31 | Catatan privasi | Settings -> Privasi & Keamanan | Dialog catatan privasi tampil |
+| 32 | Fitur lama | CRUD pengeluaran, Budget, Analytics, Pengingat Keuangan setelah login | Tetap berjalan seperti v1.1 |
+
+Uji otomatis: flutter test (termasuk test/auth_service_test.dart).
+
+### Kendala dan Solusi
+
+| Kendala | Solusi |
+|---|---|
+| [ SnackBar/navigasi error setelah await] | Memeriksa mounted sebelum memakai context |
+| [ tombol back masih membuka halaman login] | Memakai pushReplacement / pushAndRemoveUntil |
+
 
 ## Fitur Utama
 Navigasi antar screen menggunakan Navigator.push, Navigator.pop, MaterialPageRoute, dan Bottom Navigation Bar.
@@ -185,11 +270,10 @@ Visualisasi data pengeluaran dan anggaran dengan komponen UI kustom (grafik dihi
 flutter pub get
 flutter run -d chrome
 
-
 ## Catatan Penggunaan AI
 Lihat AI_USAGE.md.
 
 ## Catatan Keamanan Data
-Seluruh data dalam aplikasi adalah data simulasi (mock data) dan tidak memuat data pribadi nyata, password, token, API key, credential, atau data sensitif lain. Login hanya simulasi: password tidak disimpan.
+Seluruh data dalam aplikasi adalah data simulasi (mock data) dan tidak memuat data pribadi nyata, password asli, token, API key, credential layanan asli, atau data sensitif lain. Login adalah simulasi dengan akun dummy yang diberi label jelas; email dan password tidak disimpan di sesi dan tidak dicetak ke console.
 Pada v1.1, endpoint yang dipakai adalah API publik latihan tanpa autentikasi, dan data local JSON hanya data contoh. Folder .dart_tool/ dan build/ (berisi profil Chrome lokal) sudah diabaikan oleh .gitignore dan tidak boleh di-commit atau di-zip untuk dikumpulkan.
 

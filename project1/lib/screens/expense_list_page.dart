@@ -8,6 +8,8 @@ import '../widgets/confirm_delete_dialog.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/expense_tile.dart';
 import 'expense_form_page.dart';
+import '../utils/session.dart';
+import '../widgets/auth_guard.dart';
 
 /// Screen "See All": daftar seluruh pengeluaran (Data Module v0.3 / BAB 7).
 /// - READ   : daftar dari ExpenseStore ditampilkan dengan ListView.builder.
@@ -41,6 +43,7 @@ class ExpenseListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!UserSession.isLoggedIn) return const LoginRedirect();
     final store = ExpenseStore.instance;
 
     return Scaffold(

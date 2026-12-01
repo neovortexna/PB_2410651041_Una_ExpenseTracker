@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/session.dart';
 import '../utils/validators.dart';
@@ -22,8 +23,11 @@ class _RegisterPageState extends State<RegisterPage> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmController = TextEditingController();
 
+  final AuthService _authService = AuthService();
+
   bool _obscurePassword = true;
-  String _statusMessage = 'Belum ada data yang diproses';
+  bool _isLoading = false;
+  String _statusMessage = 'Isi data untuk membuat akun simulasi';
 
   @override
   void dispose() {
@@ -34,39 +38,63 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
-  void _submitForm() {
+  Future<void> _submitForm() async {
     final isValid = _formKey.currentState?.validate() ?? false;
 
     if (!isValid) {
       setState(() {
         _statusMessage = 'Periksa kembali input yang belum valid';
       });
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Input belum valid')));
-      }
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Input belum valid')));
       return;
     }
 
-    final username = _usernameController.text.trim();
-    UserSession.name = username;
-
     setState(() {
-      _statusMessage =
-          'Data valid: $username (${_emailController.text.trim()})';
+      _isLoading = true;
     });
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Akun berhasil dibuat (simulasi, belum disimpan)'),
-      ),
-    );
-    // Hapus semua halaman sebelumnya (Login + Register), lalu buka Home.
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (context) => const HomePage()),
-      (route) => false,
-    );
+
+    try {
+      final username = _usernameController.text.trim();
+      final created = await _authService.register(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      );
+      if (!mounted) return;
+
+      if (!created) {
+        setState(() {
+          _isLoading = false;
+          _statusMessage = 'Email sudah terdaftar';
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Email sudah terdaftar')),
+        );
+        return;
+      }
+
+      UserSession.signIn(displayName: username);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Akun berhasil dibuat (simulasi, belum disimpan)'),
+        ),
+      );
+      // Hapus semua halaman sebelumnya (Login + Register), lalu buka Home.
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const HomePage()),
+        (route) => false,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+        _statusMessage = 'Pembuatan akun gagal. Silakan coba lagi.';
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pembuatan akun gagal. Coba lagi.')),
+      );
+    }
   }
 
   @override
@@ -102,7 +130,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 const SizedBox(height: 16),
                 LabeledTextFormField(
                   label: 'Email',
-                  hintText: 'Email or business name',
+                  hintText: 'Email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
@@ -146,8 +174,17 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton(
-                  onPressed: _submitForm,
-                  child: const Text('Create Account'),
+                  onPressed: _isLoading ? null : _submitForm,
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text('Create Account'),
                 ),
                 const SizedBox(height: 12),
                 const GoogleButton(),

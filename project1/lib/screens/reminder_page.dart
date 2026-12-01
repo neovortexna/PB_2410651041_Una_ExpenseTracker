@@ -5,6 +5,8 @@ import '../services/reminder_api_service.dart';
 import '../services/reminder_local_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/empty_state.dart';
+import '../utils/session.dart';
+import '../widgets/auth_guard.dart';
 
 /// Screen "Pengingat Keuangan": menampilkan data dari REST API atau local JSON
 /// (API/Data Extension v1.1 / BAB 8).
@@ -201,6 +203,7 @@ class _ReminderPageState extends State<ReminderPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (!UserSession.isLoggedIn) return const LoginRedirect();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Pengingat Keuangan'),

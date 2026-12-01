@@ -5,6 +5,8 @@ import '../models/expense_item.dart';
 import '../theme/app_theme.dart';
 import '../utils/validators.dart';
 import '../widgets/labeled_text_form_field.dart';
+import '../utils/session.dart';
+import '../widgets/auth_guard.dart';
 
 /// Screen "Tambah / Ubah Pengeluaran".
 /// - Form & Validation v0.2 (BAB 6): Form, GlobalKey<FormState>,
@@ -93,6 +95,7 @@ class _ExpenseFormPageState extends State<ExpenseFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (!UserSession.isLoggedIn) return const LoginRedirect();
     final names = ExpenseStore.instance.categories.map((c) => c.name).toList();
     // Jaga-jaga: kategori yang sedang dipilih harus ada di daftar dropdown.
     if (_selectedCategory != null && !names.contains(_selectedCategory)) {

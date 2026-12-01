@@ -110,3 +110,6 @@ Welcome / Create Account → Home Dashboard
 Home Dashboard → Create Budget (via Bottom Nav / Tombol Tambah)
 
 Home Dashboard → Analytics (via Bottom Nav)
+
+## Catatan v1.2 (BAB 9)
+Login kini memakai AuthService simulasi dengan loading state dan feedback gagal/berhasil. Settings menambah menu Privasi & Keamanan. Screen berisi data mengalihkan ke Sign In bila pengguna belum login.

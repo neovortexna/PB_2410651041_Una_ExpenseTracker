@@ -11,6 +11,8 @@ import '../widgets/confirm_delete_dialog.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/labeled_text_form_field.dart';
 import '../widgets/screen_header.dart';
+import '../utils/session.dart';
+import '../widgets/auth_guard.dart';
 
 /// Screen 4: Create Budget (Track Budget) - CRUD kategori budget (BAB 7).
 ///
@@ -63,6 +65,7 @@ class BudgetPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!UserSession.isLoggedIn) return const LoginRedirect();
     final store = ExpenseStore.instance;
 
     return Scaffold(
