@@ -7,16 +7,16 @@ NIM: 2410651041
 Target Pengguna: Mahasiswa, pekerja muda, dan masyarakat umum.
 
 ## Milestone Saat Ini
-Security/Login Module v1.2 (BAB 9)
+Feature Enhancement v1.3 (BAB 10)
 
 ## Versi
-v1.2 - Security/Login Module (lanjutan dari API/Data Extension v1.1; aplikasi yang sama, bukan project baru)
+v1.3 - Feature Enhancement (lanjutan dari Security/Login Module v1.2; aplikasi yang sama, bukan project baru)
 
 ## Daftar Screen
 - Welcome (Sign In): lib/screens/login_page.dart (login simulasi via AuthService, validasi, loading, feedback berhasil/gagal)
 - Create Account: lib/screens/register_page.dart (registrasi simulasi via AuthService, validasi, loading)
 - Home Dashboard: lib/screens/home_page.dart (Total Spent, grafik tren, Recent Expenses, empty state)
-- Semua Pengeluaran (See All): lib/screens/expense_list_page.dart (READ, UPDATE, DELETE pengeluaran + tombol tambah)
+- Semua Pengeluaran (See All): lib/screens/expense_list_page.dart (READ, UPDATE, DELETE pengeluaran + tombol tambah; v1.3: cari, filter kategori, urutkan)
 - Tambah / Ubah Pengeluaran: lib/screens/expense_form_page.dart (CREATE dan UPDATE lewat form tervalidasi)
 - Create Budget: lib/screens/budget_page.dart (CRUD kategori budget + progres budget)
 - Analytics: lib/screens/analytics_page.dart (Weekly Spending dan Expense Categories dari data)
@@ -70,10 +70,10 @@ lib/theme/app_theme.dart
 lib/models/ (expense_item.dart, budget_category.dart, reminder_item.dart)
 lib/data/expense_store.dart
 lib/services/ (api_exception.dart, reminder_api_service.dart, reminder_local_service.dart, auth_service.dart)
-lib/utils/ (validators.dart, format.dart, session.dart, category_style.dart)
+lib/utils/ (validators.dart, format.dart, session.dart, category_style.dart, expense_filter.dart)
 lib/widgets/ (termasuk auth_guard.dart)
 lib/screens/
-test/ (validators_test.dart, expense_store_test.dart, reminder_item_test.dart, reminder_service_test.dart, auth_service_test.dart)
+test/ (validators_test.dart, expense_store_test.dart, reminder_item_test.dart, reminder_service_test.dart, auth_service_test.dart, expense_filter_test.dart)
 assets/data/reminders.json
 docs/ (SECURITY_CHECKLIST.md, PRIVACY_NOTE.md, BAB9_LMS_Submission.md, ...)
 
@@ -102,7 +102,8 @@ Settings > Categories membuka screen Budget. Logout menghapus sesi lalu mengemba
 | 12 | Navigasi tetap berjalan | Pindah antar tab, buka See All lalu Kembali | Tidak ada error |
 | 13 | Form BAB 6 tetap berjalan | Uji Sign In / Create Account dengan input kosong dan valid | Validasi dan feedback tetap berfungsi |
 
-
+Uji otomatis (logika CRUD dan validator):
+flutter test
 
 ## API/Data Extension v1.1 (BAB 8)
 
@@ -165,13 +166,15 @@ Uji otomatis (parsing dan service, tanpa internet):
 flutter test
 
 ### Kendala dan Solusi
-
+[ISI SENDIRI sesuai pengalaman nyata. Contoh bentuk pencatatan:]
 | Kendala | Solusi |
 |---|---|
-| [ data API gagal dimuat saat internet tidak stabil] | Timeout 10 detik, error state dengan tombol Coba Lagi, dan alternatif Local JSON |
-| [ asset JSON tidak terbaca] | Memeriksa indentasi flutter: / assets: di pubspec.yaml lalu flutter pub get |
-| [ nama model bentrok dengan ExpenseItem] | Memakai nama ReminderItem untuk model hasil parsing JSON |
+| [mis. data API gagal dimuat saat internet tidak stabil] | Timeout 10 detik, error state dengan tombol Coba Lagi, dan alternatif Local JSON |
+| [mis. asset JSON tidak terbaca] | Memeriksa indentasi flutter: / assets: di pubspec.yaml lalu flutter pub get |
+| [mis. nama model bentrok dengan ExpenseItem] | Memakai nama ReminderItem untuk model hasil parsing JSON |
 
+### Rencana Menuju BAB 9 (Security/Login Module v1.2)
+Mengganti login simulasi dengan validasi login yang lebih ketat, tidak menyimpan password/credential di source code, menjaga privasi data pengguna pada log, dan membatasi akses fitur setelah login.
 
 ## Security/Login Module v1.2 (BAB 9)
 
@@ -187,7 +190,7 @@ Aplikasi yang sama dari v1.1 diperluas dengan login simulasi, validasi input, pr
 
 Akun di atas adalah **akun dummy untuk uji pembelajaran, bukan akun nyata**. Jangan memakai password pribadi. Nilai dapat diganti tanpa mengubah kode:
 flutter run -d chrome --dart-define=DEMO_EMAIL=email@contoh.com --dart-define=DEMO_PASSWORD=sandi-uji-lain
-
+Selain akun uji, akun hasil Create Account dapat dipakai login selama aplikasi belum dimuat ulang (disimpan di memori saja).
 
 ### Alur Login
 Sign In -> validasi form -> AuthService.login (jeda 1 detik, tombol menampilkan loading dan dinonaktifkan) -> berhasil: UserSession.signIn, SnackBar "Login berhasil", Home (pushReplacement) | gagal: SnackBar "Email atau password salah" dan pesan di layar | error tak terduga: "Login gagal. Silakan coba lagi."
@@ -253,18 +256,75 @@ Risiko yang diketahui dan diterima karena konteks pembelajaran: akun uji dummy t
 Uji otomatis: flutter test (termasuk test/auth_service_test.dart).
 
 ### Kendala dan Solusi
-
+[ISI SENDIRI sesuai pengalaman nyata. Contoh bentuk pencatatan:]
 | Kendala | Solusi |
 |---|---|
-| [ SnackBar/navigasi error setelah await] | Memeriksa mounted sebelum memakai context |
-| [ tombol back masih membuka halaman login] | Memakai pushReplacement / pushAndRemoveUntil |
+| [mis. SnackBar/navigasi error setelah await] | Memeriksa mounted sebelum memakai context |
+| [mis. tombol back masih membuka halaman login] | Memakai pushReplacement / pushAndRemoveUntil |
 
+### Bukti Running v1.2
+[ISI link screenshot/video: halaman login, validasi, login gagal, login berhasil, password tersembunyi, logout, catatan privasi.]
+
+
+## Feature Enhancement v1.3 (BAB 10)
+
+### Fitur Pilihan yang Ditambahkan
+**Cari, Filter Kategori, dan Urutkan** pada screen Semua Pengeluaran (See All).
+
+| Aspek | Isi |
+|---|---|
+| Kategori fitur | **Ringan** (search, filter, sort; tanpa perangkat khusus dan tanpa layanan eksternal) |
+| Alasan pemilihan | Aplikasi mencatat pengeluaran yang terus bertambah. Tanpa cari dan filter, pengguna harus menggulir seluruh daftar untuk menemukan satu catatan atau melihat satu kategori. Fitur ini langsung mendukung tema aplikasi (memantau pengeluaran). |
+| Manfaat bagi pengguna | Menemukan catatan lebih cepat (mis. "makan"), melihat pengeluaran per kategori (mis. hanya Rent), dan mengurutkan berdasarkan nominal terbesar untuk mengetahui pengeluaran terboros. Total yang tampil ikut menyesuaikan hasil filter. |
+| Device-neutral | Hanya memakai widget Flutter standar (TextField, ChoiceChip, PopupMenuButton). Tidak butuh kamera, lokasi, sensor, emulator, internet, atau layanan berbayar. Berjalan di Flutter Web/Chrome. |
+
+### Matriks Pemilihan Fitur
+| Pertanyaan | Ya | Tidak | Catatan |
+|---|---|---|---|
+| Mendukung tema aplikasi? | Ya | | Pelacak pengeluaran perlu cara menemukan catatan. |
+| Membantu pengguna? | Ya | | Cari, filter, dan urutkan mempercepat membaca riwayat. |
+| Dapat dibuat dalam waktu terbatas? | Ya | | Satu util logika + perubahan satu screen. |
+| Bisa berjalan di Flutter Web/Chrome? | Ya | | Tanpa dependency baru. |
+| Tidak merusak fitur lama? | Ya | | ExpenseStore tidak diubah; logika dipisah di util baru. |
+| Dapat diuji dengan skenario sederhana? | Ya | | Logika berupa fungsi murni + skenario manual. |
+
+### Cara Menggunakan
+1. Login, lalu buka Home dan ketuk **See All**.
+2. **Cari**: ketik kata kunci pada kolom "Cari pengeluaran atau kategori" (hasil langsung berubah). Ketuk ikon X untuk menghapus kata kunci.
+3. **Filter kategori**: ketuk salah satu chip kategori (Semua, Food & Dining, Rent, dan seterusnya).
+4. **Urutkan**: ketuk ikon urut di sebelah kolom cari, pilih Terbaru, Terlama, Nominal terbesar, atau Nominal terkecil.
+5. **Reset**: ketuk "Reset filter" (muncul saat filter aktif) atau tombol "Reset Filter" pada pesan "Data tidak ditemukan".
+
+Aturan: pencarian tidak membedakan huruf besar/kecil, mengabaikan spasi di tepi kata kunci, dan mencocokkan nama pengeluaran atau nama kategori. Pencarian, filter, dan urutan dapat dipadukan. Tombol ubah dan hapus tetap berfungsi pada hasil yang sudah difilter.
+
+### Struktur Kode
+| File | Peran |
+|---|---|
+| lib/utils/expense_filter.dart | ExpenseSort (4 pilihan urutan) dan ExpenseFilter.apply(): fungsi murni cari + filter + urut. Tidak mengubah list asli. |
+| lib/screens/expense_list_page.dart | Diubah menjadi StatefulWidget. State: kata kunci, kategori terpilih, urutan. Tetap memakai ListenableBuilder sehingga data otomatis ikut berubah setelah tambah/ubah/hapus. |
+| test/expense_filter_test.dart | 18 unit test logika cari, filter, urut, dan keamanan data. |
+
+Alur: ketikan/ketukan pengguna -> setState mengubah _query / _category / _sort -> ListenableBuilder membangun ulang -> ExpenseFilter.apply(store.expenses, ...) -> ListView menampilkan hasil. Jika hasil kosong tampil empty state "Data tidak ditemukan" dengan tombol Reset Filter. Jika kategori terpilih dihapus atau diganti nama, filter otomatis kembali ke "Semua".
+
+
+### Fitur Lama v1.2
+Fitur login, validasi, proteksi akses, CRUD pengeluaran/budget, Analytics, dan Pengingat Keuangan tidak diubah. Satu-satunya screen yang berubah adalah Semua Pengeluaran; ExpenseStore tidak diubah (test lamanya tetap lulus).
+
+### Catatan Privasi dan Keamanan
+Fitur ini hanya mengolah data contoh yang sudah ada di memori. Tidak ada data baru, data sensitif, atau permintaan jaringan tambahan. Kata kunci pencarian tidak disimpan dan tidak dicetak ke log.
+
+### Kendala dan Solusi
+| Kendala | Solusi |
+|---|---|
+| [ daftar tidak berubah saat mengetik] | Memanggil setState di onChanged |
+| [ kategori terhapus saat masih dipilih di filter] | Filter dianggap "Semua" bila kategori sudah tidak ada |
 
 ## Fitur Utama
 Navigasi antar screen menggunakan Navigator.push, Navigator.pop, MaterialPageRoute, dan Bottom Navigation Bar.
 Validasi form menggunakan Form, GlobalKey<FormState>, TextFormField, dan fungsi validator khusus.
 CRUD pengeluaran dan kategori budget dengan local/mock data (List) dan ChangeNotifier.
 Visualisasi data pengeluaran dan anggaran dengan komponen UI kustom (grafik dihitung dari data).
+Cari, filter kategori, dan urutkan daftar pengeluaran (v1.3).
 
 ## Cara Menjalankan
 flutter pub get

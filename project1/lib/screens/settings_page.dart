@@ -191,7 +191,7 @@ class SettingsPage extends StatelessWidget {
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                         SizedBox(height: 8),
-                        Text('Expense Tracker v1.2 - Security/Login Module'),
+                        Text('Expense Tracker v1.3 - Feature Enhancement'),
                         Text('Nama: Hotijatul Munauwaroh'),
                         Text('NIM: 2410651041'),
                         Text('Target Pengguna: Mahasiswa'),

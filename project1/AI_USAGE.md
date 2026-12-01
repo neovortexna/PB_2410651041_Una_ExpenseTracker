@@ -72,3 +72,22 @@ Bagian yang Masih Perlu Saya Pelajari: [ISI SENDIRI]
 Status Akhir: [selesai / belum selesai / perlu revisi]
 
 Catatan keamanan: tidak ada password pribadi, data pengguna nyata, API key, token, credential, atau endpoint privat yang dimasukkan ke AI maupun repository. Akun uji user@example.com / password123 adalah data dummy untuk pembelajaran.
+
+
+## CATATAN PENGGUNAAN AI - BAB 10 (Feature Enhancement v1.3)
+
+Tool AI yang Digunakan: Claude (Anthropic) melalui claude.ai.
+Tanggal Penggunaan: 2026-12-01.
+Peran AI: L2 Scaffolder dan L3 Reviewer.
+Tujuan Penggunaan: Memilih fitur pilihan yang relevan dengan tema aplikasi (menimbang matriks pemilihan fitur modul), menyusun logika cari/filter/urut, mengubah screen Semua Pengeluaran, membuat unit test, serta draf README, CHANGELOG, dan format LMS.
+Bagian yang Dibantu: lib/utils/expense_filter.dart, lib/screens/expense_list_page.dart, test/expense_filter_test.dart, pubspec.yaml (versi), settings_page.dart (teks versi), README.md, CHANGELOG.md, docs/BAB10_LMS_Submission.md.
+Prompt atau Instruksi Utama: Mengimplementasikan modul BAB 10 pada project Expense Tracker v1.2.
+Ringkasan Jawaban AI: Memilih fitur ringan "cari + filter kategori + urutkan" pada daftar pengeluaran karena paling relevan dan device-neutral. Logika dipisah sebagai fungsi murni (ExpenseFilter) agar mudah diuji dan tidak mengubah ExpenseStore; screen dibuat StatefulWidget dengan state kata kunci, kategori, dan urutan.
+Verifikasi oleh AI: Logika ExpenseFilter dan test lama (validator, AuthService, ExpenseStore) dijalankan dengan Dart SDK memakai shim sederhana pengganti flutter_test (56 test lulus) dan sintaks seluruh file Dart diperiksa. AI TIDAK menjalankan Flutter/Chrome maupun flutter test asli, sehingga tampilan UI (kolom cari, chip, menu urut, empty state) dan seluruh skenario 33-44 wajib diuji sendiri oleh mahasiswa.
+
+Modifikasi atau Verifikasi Mahasiswa: [ISI SENDIRI - apa yang diubah, dijalankan, dan diuji di Chrome, misalnya skenario 33-44 pada README]
+Bagian yang Saya Pahami: [ISI SENDIRI - misalnya alur setState -> ListenableBuilder -> ExpenseFilter.apply -> ListView, fungsi where/contains/sort, mengapa logika dipisah dari widget, empty state pencarian, alasan memilih fitur ringan]
+Bagian yang Masih Perlu Saya Pelajari: [ISI SENDIRI]
+Status Akhir: [selesai / belum selesai / perlu revisi]
+
+Catatan keamanan: tidak ada password pribadi, data pengguna nyata, API key, token, credential, atau endpoint privat yang dimasukkan ke AI maupun repository. Seluruh data adalah data contoh.

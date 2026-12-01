@@ -1,5 +1,26 @@
 CHANGELOG
 
+v1.3 - Feature Enhancement
+(2026-12-01)
+## Perubahan:
+
+Menambahkan fitur pilihan (kategori: ringan): cari, filter kategori, dan urutkan pada screen Semua Pengeluaran.
+Menambahkan lib/utils/expense_filter.dart: ExpenseSort (Terbaru, Terlama, Nominal terbesar, Nominal terkecil) dan ExpenseFilter.apply() sebagai fungsi murni yang tidak mengubah data asli.
+Mengubah ExpenseListPage menjadi StatefulWidget dengan kolom cari, tombol urutkan, chip kategori, ringkasan "X dari Y data" dengan total mengikuti hasil filter, tombol Reset filter, dan empty state "Data tidak ditemukan".
+Filter kategori otomatis kembali ke "Semua" jika kategori terpilih sudah dihapus atau diganti nama.
+Menambahkan test/expense_filter_test.dart (18 unit test).
+Menaikkan versi menjadi 1.3.0+4 dan memperbarui teks versi pada Settings.
+Memperbarui README.md (fitur, kategori, alasan, cara pakai, skenario uji 33-44, device-neutral), AI_USAGE.md, dan menambahkan docs/BAB10_LMS_Submission.md.
+Memastikan fitur lama dari v1.2 (login, proteksi akses, CRUD, Budget, Analytics, Pengingat Keuangan) tidak diubah; ExpenseStore tidak diubah.
+
+## Bukti:
+
+Screenshot/video fitur cari, filter, dan urutkan: [ISI link].
+Hasil uji sederhana (skenario 33-44 pada README): [ISI setelah menguji].
+README v1.3 diperbarui.
+Commit Git / tag v1.3: [ISI link].
+Catatan kendala dan solusi tersedia di README.md.
+
 v1.2 - Security/Login Module
 (2026-12-01)
 ## Perubahan:
@@ -16,7 +37,13 @@ Menambahkan unit test test/auth_service_test.dart dan menambah test validator lo
 Menaikkan versi menjadi 1.2.0+3. Memperbarui README.md dan AI_USAGE.md.
 Memastikan fitur lama (CRUD pengeluaran/budget, Analytics, Pengingat Keuangan v1.1) tidak diubah dan tetap berjalan.
 
+## Bukti:
 
+Screenshot/video halaman login dan validasi input: [ISI link].
+Screenshot/video login berhasil dan gagal, serta logout: [ISI link].
+Security checklist: docs/SECURITY_CHECKLIST.md. Catatan privasi: docs/PRIVACY_NOTE.md.
+Commit Git / tag v1.2: [ISI link].
+Catatan kendala dan solusi tersedia di README.md.
 
 v1.1 - API/Data Extension
 (2026-11-26)
@@ -34,6 +61,11 @@ Menambahkan unit test parsing dan service (test/reminder_item_test.dart, test/re
 Memastikan fitur lama (navigasi, form tervalidasi, CRUD pengeluaran dan budget) tidak diubah dan tetap berjalan.
 Memperbarui README.md, AI_USAGE.md, dan menambahkan docs/BAB8_LMS_Submission.md.
 
+## Bukti:
+Screenshot data tampil (REST API dan Local JSON): [ISI link].
+Screenshot loading/error/empty state: [ISI link].
+Commit Git / tag v1.1: [ISI link].
+Catatan kendala dan solusi tersedia di README.md.
 
 v0.3 - Data Module
 (2026-11-04)
@@ -54,6 +86,9 @@ Menu Categories pada Settings kini membuka screen Budget.
 Memastikan navigasi v0.1 dan Form & Validation v0.2 tetap berjalan.
 Memperbarui README.md, AI_USAGE.md, dan versi pada pubspec.yaml (0.3.0+1).
 
+## Bukti:
+Screenshot/video aplikasi berjalan dan skenario CRUD (lihat README, bagian Skenario Uji).
+Commit Git / tag v0.3.
 
 v0.2 - Form & Validation
 (2026-11-03)

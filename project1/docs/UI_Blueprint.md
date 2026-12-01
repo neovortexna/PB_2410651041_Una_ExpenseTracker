@@ -113,3 +113,6 @@ Home Dashboard → Analytics (via Bottom Nav)
 
 ## Catatan v1.2 (BAB 9)
 Login kini memakai AuthService simulasi dengan loading state dan feedback gagal/berhasil. Settings menambah menu Privasi & Keamanan. Screen berisi data mengalihkan ke Sign In bila pengguna belum login.
+
+## Catatan v1.3 (BAB 10)
+Screen Semua Pengeluaran menambah kolom cari, tombol urutkan, dan chip filter kategori di atas daftar. Hasil kosong menampilkan empty state "Data tidak ditemukan" dengan tombol Reset Filter.
